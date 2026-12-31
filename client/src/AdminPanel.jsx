@@ -8,7 +8,7 @@ const blankClass = { name:'', code:'', department:'', semester:'3', section:'', 
 const config = () => ({ headers: { Authorization: `Bearer ${JSON.parse(localStorage.getItem('attendx_auth') || 'null')?.token || ''}` } })
 
 export default function AdminPanel({ section }) {
-  const [users,setUsers]=useState([]), [classes,setClasses]=useState([]), [teachers,setTeachers]=useState([])
+  const [users,setUsers]=useState([]), [classes,setClasses]=useState([]), [teachers,setTeachers]=useState([]), [teachers,setTeachers]=useState([])
   const [query,setQuery]=useState(''), [loading,setLoading]=useState(false), [saving,setSaving]=useState(false)
   const [error,setError]=useState(''), [notice,setNotice]=useState(''), [showForm,setShowForm]=useState(false)
   const [userForm,setUserForm]=useState(blankUser), [classForm,setClassForm]=useState(blankClass)
