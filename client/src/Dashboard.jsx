@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import AdminPanel from './AdminPanel.jsx'
+import TeacherPanel from './TeacherPanel.jsx'
+import StudentAttendance from './StudentAttendance.jsx'
 import { Activity, ArrowDownRight, ArrowUpRight, Bell, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock3, Download, LayoutDashboard, LogOut, MapPin, Plus, QrCode, Search, Settings, ShieldCheck, Users, XCircle } from 'lucide-react'
 
 const roleConfig = {
@@ -38,8 +40,8 @@ export default function Dashboard({ role = 'student', user, onLogout }) {
     </aside>
     <main className="dash-main">
       <header className="dash-topbar"><div className="dash-breadcrumb">Workspace <span>/</span> {active}</div><div className="dash-top-actions"><button className="icon-action" aria-label="Search"><Search size={18}/></button><button className="icon-action notification-button" aria-label="Notifications"><Bell size={18}/><i/></button><div className="profile-chip"><div className="avatar">{role[0].toUpperCase()}</div><div><b>{user?.name || (role === 'admin' ? 'Campus Admin' : role === 'teacher' ? 'Faculty Member' : 'Student Account')}</b><span>{user?.email || role[0].toUpperCase()+role.slice(1)}</span></div><ChevronDown size={15}/></div></div></header>
-      {role === "admin" && ["Students", "Teachers", "Classes"].includes(active) ? <section className="dash-content"><AdminPanel section={active}/></section> : role === "teacher" && active === "My classes" ? <section className="dash-content"><TeacherPanel/></section> : <section className="dash-content">
-        <div className="dash-heading"><div><div className="dash-eyebrow">THURSDAY, DECEMBER 31, 2026</div><h1>{config.title}</h1><p>{config.subtitle}</p></div><div className="heading-actions"><button className="outline-action" onClick={() => setActive('Reports')}><Download size={16}/> Export report</button>{role !== 'student' && <button className="primary-action" onClick={() => setShowQr(true)}><Plus size={17}/> {role === 'teacher' ? 'Start class' : 'Create session'}</button>}</div></div>
+      {role === "admin" && ["Students", "Teachers", "Classes"].includes(active) ? <section className="dash-content"><AdminPanel section={active}/></section> : role === "teacher" && ["My classes", "Live sessions"].includes(active) ? <section className="dash-content"><TeacherPanel/></section> : role === "student" && ["My attendance", "History"].includes(active) ? <section className="dash-content"><StudentAttendance/></section> : <section className="dash-content">
+        <div className="dash-heading"><div><div className="dash-eyebrow">THURSDAY, DECEMBER 31, 2026</div><h1>{config.title}</h1><p>{config.subtitle}</p></div><div className="heading-actions"><button className="outline-action" onClick={() => setActive('Reports')}><Download size={16}/> Export report</button>{role !== 'student' && <button className="primary-action" onClick={() => role === 'teacher' ? setActive('Live sessions') : setShowQr(true)}><Plus size={17}/> {role === 'teacher' ? 'Start class' : 'Create session'}</button>}</div></div>
         <div className="stats-grid">{stats.map(([label, value, trend, Icon]) => <article className="stat-card" key={label}><div className="stat-top"><span>{label}</span><div className="stat-icon"><Icon size={18}/></div></div><div className="stat-value">{value}</div><div className="stat-trend"><ArrowUpRight size={14}/><span>{trend}</span></div></article>)}</div>
         <div className="dash-panels">
           <section className="panel attendance-panel"><div className="panel-heading"><div><h2>{role === 'student' ? 'Recent attendance' : 'Attendance activity'}</h2><p>Latest class attendance records</p></div><button className="view-link" onClick={() => setActive(role === 'student' ? 'History' : 'Attendance')}>View all <ArrowDownRight size={14}/></button></div>
@@ -48,7 +50,7 @@ export default function Dashboard({ role = 'student', user, onLogout }) {
           </section>
           <aside className="panel side-panel"><div className="panel-heading"><div><h2>{role === 'student' ? 'Next class' : 'Live session'}</h2><p>{role === 'student' ? 'Your upcoming schedule' : 'Real-time classroom status'}</p></div><span className="live-dot"/></div>
             <div className="next-class-card"><div className="class-date"><CalendarDays size={17}/><span>Today · 10:30 AM</span></div><h3>{role === 'student' ? 'Database Management' : role === 'teacher' ? 'Data Structures' : 'CSE Department'}</h3><div className="class-meta"><span><MapPin size={14}/> Room 204</span><span><Clock3 size={14}/> 50 minutes</span></div><div className="class-footer"><span>{role === 'student' ? 'Dr. A. Sharma' : role === 'teacher' ? 'CSE-28 · 42 students' : '12 sessions running'}</span><span className="class-tag">{role === 'student' ? 'Upcoming' : 'Active'}</span></div></div>
-            {role === 'student' ? <button className="scan-button" onClick={() => setShowQr(true)}><QrCode size={17}/> Scan attendance QR</button> : <button className="scan-button" onClick={() => setShowQr(true)}><QrCode size={17}/> Display live QR code</button>}
+            {role === 'student' ? <button className="scan-button" onClick={() => setActive('My attendance')}><QrCode size={17}/> Scan attendance QR</button> : <button className="scan-button" onClick={() => setActive('Live sessions')}><QrCode size={17}/> Display live QR code</button>}
             <div className="location-note"><MapPin size={15}/><span>Location verification is required during check-in.</span></div>
           </aside>
         </div>
