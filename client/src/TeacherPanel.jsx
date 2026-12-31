@@ -47,7 +47,7 @@ export default function TeacherPanel(){
       }catch(e){if(!cancelled)setError(e.response?.data?.message||'Could not refresh the live QR.')}
     }
     refresh()
-    const timer=setInterval(refresh,15000)
+    const timer=setInterval(refresh,8000)
     return()=>{cancelled=true;clearInterval(timer)}
   },[session?._id])
 
