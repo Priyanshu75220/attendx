@@ -20,7 +20,7 @@ const recent = [
   { subject: 'Computer Networks', person: 'CSE-28 · Room 204', time: 'Mon, 09:00 AM', status: 'Present' }
 ]
 
-export default function Dashboard({ role = 'student', onLogout }) {
+export default function Dashboard({ role = 'student', user, onLogout }) {
   const [active, setActive] = useState('Overview')
   const [query, setQuery] = useState('')
   const config = roleConfig[role] || roleConfig.student
@@ -36,7 +36,7 @@ export default function Dashboard({ role = 'student', onLogout }) {
       <div className="sidebar-bottom"><div className="campus-card"><ShieldCheck size={17}/><div><b>Campus secure</b><span>AttendX protection active</span></div></div><button className="dash-nav-item" onClick={onLogout}><LogOut/><span>Sign out</span></button></div>
     </aside>
     <main className="dash-main">
-      <header className="dash-topbar"><div className="dash-breadcrumb">Workspace <span>/</span> {active}</div><div className="dash-top-actions"><button className="icon-action" aria-label="Search"><Search size={18}/></button><button className="icon-action notification-button" aria-label="Notifications"><Bell size={18}/><i/></button><div className="profile-chip"><div className="avatar">{role[0].toUpperCase()}</div><div><b>{role === 'admin' ? 'Campus Admin' : role === 'teacher' ? 'Faculty Member' : 'Student Account'}</b><span>{role[0].toUpperCase()+role.slice(1)}</span></div><ChevronDown size={15}/></div></div></header>
+      <header className="dash-topbar"><div className="dash-breadcrumb">Workspace <span>/</span> {active}</div><div className="dash-top-actions"><button className="icon-action" aria-label="Search"><Search size={18}/></button><button className="icon-action notification-button" aria-label="Notifications"><Bell size={18}/><i/></button><div className="profile-chip"><div className="avatar">{role[0].toUpperCase()}</div><div><b>{user?.name || (role === 'admin' ? 'Campus Admin' : role === 'teacher' ? 'Faculty Member' : 'Student Account')}</b><span>{user?.email || role[0].toUpperCase()+role.slice(1)}</span></div><ChevronDown size={15}/></div></div></header>
       <section className="dash-content">
         <div className="dash-heading"><div><div className="dash-eyebrow">THURSDAY, DECEMBER 31, 2026</div><h1>{config.title}</h1><p>{config.subtitle}</p></div><div className="heading-actions"><button className="outline-action" onClick={() => setActive('Reports')}><Download size={16}/> Export report</button>{role !== 'student' && <button className="primary-action" onClick={() => setShowQr(true)}><Plus size={17}/> {role === 'teacher' ? 'Start class' : 'Create session'}</button>}</div></div>
         <div className="stats-grid">{stats.map(([label, value, trend, Icon]) => <article className="stat-card" key={label}><div className="stat-top"><span>{label}</span><div className="stat-icon"><Icon size={18}/></div></div><div className="stat-value">{value}</div><div className="stat-trend"><ArrowUpRight size={14}/><span>{trend}</span></div></article>)}</div>
