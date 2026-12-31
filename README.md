@@ -2,12 +2,13 @@
 
 Full-stack college attendance management system.
 
-## Features planned
+## Features
 - Role-based Admin, Teacher, and Student access
-- Server-generated rotating QR attendance tokens
-- GPS radius checks as a supporting presence signal
-- Active-session validation and duplicate-scan prevention
-- Live attendance updates with Socket.IO
+- Teacher class assignment and assigned-class dashboard
+- Server-generated QR payloads with short-lived rotating tokens
+- Student camera scanning and browser geolocation check-in
+- Campus radius checks, active-session validation, and duplicate-scan prevention
+- Socket.IO attendance event emission for live updates
 
 ## Stack
 React + Vite, Node.js + Express, MongoDB + Mongoose, JWT, bcrypt, Socket.IO.
@@ -20,8 +21,10 @@ QR tokens are generated and validated on the server and expire quickly. Browser 
 
 1. Copy `server/.env.example` to `server/.env`.
 2. Set `MONGO_URI`, a random `JWT_SECRET` (at least 32 characters), and a separate random `QR_SECRET`.
-3. Optionally set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (at least 12 characters) before the first database startup. The server creates one initial admin only when no admin account exists. Existing admin accounts are never overwritten.
-4. Run `npm install` and `npm run dev` inside `server`.
+3. Set `CAMPUS_LAT` and `CAMPUS_LNG` to your campus coordinates (decimal degrees), and optionally `CAMPUS_RADIUS_METERS` (default 150). Session creation is disabled until valid coordinates are configured.
+4. Optionally set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (at least 12 characters) before the first database startup. The server creates one initial admin only when no admin account exists. Existing admin accounts are never overwritten.
+5. Run `npm install` and `npm run dev` inside `server`.
+6. In `client`, run `npm install` (to install the camera QR scanner) and `npm run dev`.
 
 Never commit `server/.env` or share the bootstrap admin password.
 
@@ -42,3 +45,23 @@ Create-user JSON: `{ "name": "Faculty Name", "email": "faculty@example.com", "pa
 Create-class JSON: `{ "name": "Data Structures", "code": "CSE-28-DSA", "department": "CSE", "semester": 3, "section": "CSE-28", "teacherId": "optional-user-id" }`
 
 Public registration remains student-only. Admin creation of teacher/student accounts is restricted to the admin API.
+
+
+## Dynamic attendance flow
+
+- A teacher starts a session only for a class assigned to their account.
+- The backend creates a QR payload containing a signed token bound to that session; token expiry is controlled by `QR_TTL_SECONDS` (10–30 seconds, default 20).
+- The teacher dashboard refreshes the displayed QR before the token expires.
+- A student scans the QR with the device camera, then the browser requests location permission and posts the check-in.
+- The server validates token signature/expiry, session window, campus radius, and the unique session/student attendance index.
+- Camera access requires localhost or HTTPS. Location permission must be enabled.
+
+### Attendance API
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/teacher/classes` | List classes assigned to the signed-in teacher |
+| GET | `/api/attendance/sessions` | List current/upcoming sessions (teacher sees own sessions) |
+| POST | `/api/attendance/sessions` | Start a session for an assigned class |
+| GET | `/api/attendance/sessions/:sessionId/qr` | Generate the current short-lived QR (teacher/admin) |
+| POST | `/api/attendance/check-in` | Student QR and location check-in |
