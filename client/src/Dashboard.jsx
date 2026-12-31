@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import AdminPanel from './AdminPanel.jsx'
 import { Activity, ArrowDownRight, ArrowUpRight, Bell, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock3, Download, LayoutDashboard, LogOut, MapPin, Plus, QrCode, Search, Settings, ShieldCheck, Users, XCircle } from 'lucide-react'
 
 const roleConfig = {
@@ -37,7 +38,7 @@ export default function Dashboard({ role = 'student', user, onLogout }) {
     </aside>
     <main className="dash-main">
       <header className="dash-topbar"><div className="dash-breadcrumb">Workspace <span>/</span> {active}</div><div className="dash-top-actions"><button className="icon-action" aria-label="Search"><Search size={18}/></button><button className="icon-action notification-button" aria-label="Notifications"><Bell size={18}/><i/></button><div className="profile-chip"><div className="avatar">{role[0].toUpperCase()}</div><div><b>{user?.name || (role === 'admin' ? 'Campus Admin' : role === 'teacher' ? 'Faculty Member' : 'Student Account')}</b><span>{user?.email || role[0].toUpperCase()+role.slice(1)}</span></div><ChevronDown size={15}/></div></div></header>
-      <section className="dash-content">
+      {role === "admin" && ["Students", "Teachers", "Classes"].includes(active) ? <section className="dash-content"><AdminPanel section={active}/></section> : <section className="dash-content">
         <div className="dash-heading"><div><div className="dash-eyebrow">THURSDAY, DECEMBER 31, 2026</div><h1>{config.title}</h1><p>{config.subtitle}</p></div><div className="heading-actions"><button className="outline-action" onClick={() => setActive('Reports')}><Download size={16}/> Export report</button>{role !== 'student' && <button className="primary-action" onClick={() => setShowQr(true)}><Plus size={17}/> {role === 'teacher' ? 'Start class' : 'Create session'}</button>}</div></div>
         <div className="stats-grid">{stats.map(([label, value, trend, Icon]) => <article className="stat-card" key={label}><div className="stat-top"><span>{label}</span><div className="stat-icon"><Icon size={18}/></div></div><div className="stat-value">{value}</div><div className="stat-trend"><ArrowUpRight size={14}/><span>{trend}</span></div></article>)}</div>
         <div className="dash-panels">
@@ -52,7 +53,7 @@ export default function Dashboard({ role = 'student', user, onLogout }) {
           </aside>
         </div>
         <div className="dash-footnote"><ShieldCheck size={15}/> Attendance data is protected. Location is used only as a supporting verification signal.</div>
-      </section>
+      </section>}
     </main>
     {showQr && <div className="modal-backdrop" onClick={() => setShowQr(false)}><div className="qr-modal" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setShowQr(false)}><XCircle size={20}/></button><div className="stat-icon modal-icon"><QrCode size={23}/></div><h2>{role === 'student' ? 'Scan class QR' : 'Session preview'}</h2><p>{role === 'student' ? 'QR scanning will activate after connecting the attendance API.' : 'Live QR generation will be enabled when the session API is connected.'}</p><div className="qr-placeholder"><QrCode size={86}/><span>API connection pending</span></div><button className="primary-action modal-done" onClick={() => setShowQr(false)}>Got it</button></div></div>}
   </div>
