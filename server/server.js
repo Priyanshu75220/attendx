@@ -7,6 +7,7 @@ import { Server } from 'socket.io'
 import authRoutes from './routes/auth.routes.js'
 import attendanceRoutes from './routes/attendance.routes.js'
 import adminRoutes from './routes/admin.routes.js'
+import teacherRoutes from './routes/teacher.routes.js'
 import { bootstrapAdmin } from './config/bootstrapAdmin.js'
 
 const app = express()
@@ -20,6 +21,7 @@ app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'AttendX
 app.use('/api/auth', authRoutes)
 app.use('/api/attendance', attendanceRoutes)
 app.use('/api/admin', adminRoutes)
+app.use('/api/teacher', teacherRoutes)
 
 io.on('connection', socket => socket.emit('connected', { message: 'AttendX live connection ready' }))
 app.set('io', io)
