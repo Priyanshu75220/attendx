@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { Html5Qrcode } from 'html5-qrcode'
 import { Camera, CheckCircle2, MapPin, QrCode, RefreshCw, ShieldCheck } from 'lucide-react'
@@ -11,14 +11,12 @@ export default function StudentAttendance(){
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const [error,setError]=useState('')
-  const scannerRef=useRef(null)
 
   useEffect(()=>{
     if(!scanning)return
     let disposed=false
     let handled=false
     const scanner=new Html5Qrcode('attendx-qr-reader')
-    scannerRef.current=scanner
     const onScan=async(decodedText)=>{
       if(handled)return
       let payload
@@ -54,7 +52,6 @@ export default function StudentAttendance(){
       disposed=true
       if(scanner.isScanning)scanner.stop().then(()=>scanner.clear()).catch(()=>{})
       else scanner.clear().catch(()=>{})
-      scannerRef.current=null
     }
   },[scanning])
 
