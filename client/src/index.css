@@ -15,3 +15,37 @@
 
 /* Teacher assigned classes */
 .teacher-class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.teacher-class-card{border:1px solid #e5edf4;border-radius:11px;padding:17px;background:#fbfdff}.teacher-class-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#e8f3ff;color:#2e83c9}.teacher-class-card h3{font:750 15px Manrope,sans-serif;color:#233c56;margin:13px 0 5px}.teacher-class-card p{font-size:10px;color:#8092a5;margin:0}.teacher-class-meta{display:flex;gap:8px;margin-top:14px}.teacher-class-meta span{background:#eef5fb;color:#5f7891;padding:5px 8px;border-radius:6px;font-size:9px}.teacher-class-foot{display:flex;align-items:flex-start;gap:7px;border-top:1px solid #e7eef5;margin-top:14px;padding-top:11px;color:#8b9bad;font-size:9px;line-height:1.5}.teacher-class-foot svg{flex:none;color:#5798cd}
+
+
+/* Dynamic QR attendance */
+.attendance-start-form{display:grid;grid-template-columns:1.4fr 1.4fr .8fr auto;gap:11px;align-items:end;padding:16px;border:1px solid #e3edf6;border-radius:10px;background:#f8fbff;margin-bottom:20px}
+.attendance-start-form label{display:grid;gap:6px;color:#62768c;font-size:10px;font-weight:700}
+.attendance-start-form input,.attendance-start-form select{height:37px;min-width:0;border:1px solid #dce5ee;border-radius:7px;background:#fff;padding:0 10px;color:#30475f;font-size:11px}
+.live-qr-panel{display:grid;grid-template-columns:1fr 230px;gap:20px;align-items:center;margin-top:20px;padding:20px;border:1px solid #dceaf5;border-radius:12px;background:#f5faff}
+.live-qr-copy h3{font:800 19px Manrope,sans-serif;color:#203b56;margin:8px 0 12px}
+.live-qr-copy p{display:flex;align-items:center;gap:7px;color:#6e8298;font-size:11px;margin:8px 0}
+.live-qr-copy small{display:block;color:#8a9caf;font-size:10px;line-height:1.6;margin-top:13px}
+.live-qr-frame{display:grid;justify-items:center;gap:8px;padding:13px;background:white;border:1px solid #e4edf5;border-radius:10px}
+.live-qr-frame img{display:block;width:190px;height:190px;image-rendering:auto}
+.live-qr-frame>span{font-size:9px;color:#7d8fa3;font-weight:700}
+.qr-wait{width:190px;height:190px;display:grid;place-content:center;justify-items:center;gap:9px;color:#398bcf;background:#f5faff}
+.qr-wait span{font-size:10px;color:#8293a6}
+.attendance-secure{display:flex;align-items:center;gap:6px;color:#27866c;font-size:10px;font-weight:700}
+.student-scan-layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(240px,1fr);gap:20px;align-items:start}
+.student-scan-card{padding:17px;border:1px solid #e3edf6;border-radius:12px;background:#f8fbff}
+.qr-reader-idle,.qr-reader-active{width:100%;max-width:420px;min-height:290px;margin:0 auto 13px;overflow:hidden;border-radius:9px;background:#0b1d30}
+.qr-reader-idle{display:grid;place-items:center}
+.qr-reader-placeholder{display:grid;justify-items:center;gap:10px;color:#75b8ee}
+.qr-reader-placeholder span{font-size:10px;color:#a9bed3}
+#attendx-qr-reader video{width:100%!important;object-fit:cover;border-radius:8px}
+#attendx-qr-reader__dashboard{color:#526a82;font-size:11px}
+#attendx-qr-reader__dashboard button{border:0;border-radius:6px;background:#237fd0;color:white;padding:7px 10px}
+#attendx-qr-reader__dashboard select{max-width:100%;padding:6px;border:1px solid #dce5ee;border-radius:6px}
+.student-scan-action{width:100%;height:40px}
+.student-scan-instructions{padding:18px;border:1px solid #e7edf4;border-radius:11px;background:#fff}
+.student-scan-instructions h3{font:800 15px Manrope,sans-serif;color:#203b56;margin:0 0 15px}
+.student-scan-instructions p{display:flex;gap:9px;align-items:flex-start;color:#72869c;font-size:11px;line-height:1.6;margin:12px 0}
+.student-scan-instructions p svg{flex:none;color:#388bd0}
+.scan-progress{padding:10px;border-radius:7px;background:#eaf4ff;color:#2c7ebd;font-size:10px;font-weight:700}
+@media(max-width:900px){.attendance-start-form{grid-template-columns:1fr 1fr}.attendance-start-form button{justify-self:start}.student-scan-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.attendance-start-form{grid-template-columns:1fr}.live-qr-panel{grid-template-columns:1fr}.live-qr-frame{justify-self:center;width:100%;max-width:230px}}
