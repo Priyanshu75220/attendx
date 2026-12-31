@@ -23,8 +23,8 @@ export async function createSession(req, res) {
       return res.status(403).json({ message: 'You can only start sessions for your assigned classes' })
     }
 
-    const latitude = Number(process.env.CAMPUS_LAT)
-    const longitude = Number(process.env.CAMPUS_LNG)
+    const latitude = process.env.CAMPUS_LAT?.trim() ? Number(process.env.CAMPUS_LAT) : NaN
+    const longitude = process.env.CAMPUS_LNG?.trim() ? Number(process.env.CAMPUS_LNG) : NaN
     if (!validCoordinates(latitude, longitude)) {
       return res.status(503).json({ message: 'Campus location is not configured. Set CAMPUS_LAT and CAMPUS_LNG in server/.env' })
     }
